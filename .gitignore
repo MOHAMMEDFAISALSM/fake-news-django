@@ -13,3 +13,13 @@ dataset/
 
 # Ignore local NLTK data
 nltk_data/
+
+# --- FIX: Ignore deployment static files ---
+staticfiles/
+
+# --- FIX: Ignore Deep Learning files (we are deploying scikit-learn) ---
+*.keras
+deep_train.py
+deep_predict.py
+tokenizer.json
+dl_*.png
