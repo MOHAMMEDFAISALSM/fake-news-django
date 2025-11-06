@@ -1,0 +1,84 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fake News Detector</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'detect/style.css' %}">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="card">
+            <div class="card-header">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h1>Fake News Detector</h1>
+            </div>
+            
+            <form method="post" id="predict-form">
+                {% csrf_token %}
+                <div class="field">
+                    <label for="id_title">Title (optional)</label>
+                    {{ form.title }}
+                </div>
+                <div class="field">
+                    <label for="id_text">Article Text</label>
+                    {{ form.text }}
+                </div>
+                
+                <button type="submit" id="check-button">
+                    <span class="button-text">Check Authenticity</span>
+                    <span class="loader" style="display: none;"></span>
+                </button>
+            </form>
+        </div>
+
+        {% if res %}
+            <div class="result-card {{ res|lower }}">
+                <div class="result-header">
+                    
+                    {% if res == 'REAL' %}
+                        <i class="fa-solid fa-check-circle"></i>
+                        <h2>Result: REAL</h2>
+                    {% else %}
+                        <i class="fa-solid fa-times-circle"></i>
+                        <h2>Result: FAKE</h2>
+                    {% endif %}
+                </div>
+                
+                <p>We are <strong>{{ prob }}%</strong> confident this article is <strong>REAL</strong>.</p>
+                
+                <div class="confidence-bar-container">
+                    <div class="confidence-bar" style="width: {{ prob }}%;"></div>
+                </div>
+
+                <details class="analyzed-text">
+                    <summary>Show analyzed text</summary>
+                    <h4>{{ tit }}</h4>
+                    <p>{{ txt }}</p>
+                </details>
+            </div>
+        {% endif %}
+    </div>
+
+    <script>
+        document.getElementById('predict-form').addEventListener('submit', function() {
+            var button = document.getElementById('check-button');
+            button.disabled = true; // Disable button on click
+            // Hide the text and show the spinner
+            button.querySelector('.button-text').style.display = 'none';
+            button.querySelector('.loader').style.display = 'inline-block';
+        });
+    </script>
+
+</body>
+</html>

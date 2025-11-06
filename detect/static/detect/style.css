@@ -1,0 +1,312 @@
+/* =================================
+   Cyber/AI Theme (v2)
+   ================================= */
+
+/* --- 1. New Color Palette --- */
+:root {
+    --bg-color: #0D0F1A;                     /* Deep dark blue/black */
+    --card-color: rgba(10, 15, 30, 0.7);     /* Transparent "glass" card */
+    --border-color: #3D3D6B;                 /* Purplish-grey border */
+    --text-color: #E0E0FF;                   /* Light blue/purple text */
+    --text-muted: #8B8BBD;                   /* Muted purple text */
+    
+    --accent-color-1: #8A2BE2;                /* Electric Purple */
+    --accent-color-2: #00BFFF;                /* Deep Sky Blue / Cyan */
+    
+    --color-real: #00FFAA;                   /* Neon/Mint Green */
+    --color-real-bg: rgba(0, 255, 170, 0.05); /* Faint green glow */
+    --color-fake: #FF4171;                   /* Neon/Hot Pink */
+    --color-fake-bg: rgba(255, 65, 113, 0.05); /* Faint pink glow */
+}
+
+/* --- 2. Animated Gradient Background --- */
+body {
+    font-family: 'Inter', system-ui, Arial, sans-serif;
+    color: var(--text-color);
+    margin: 0;
+    padding: 40px 20px;
+    line-height: 1.6;
+
+    /* The animation */
+    background: linear-gradient(45deg, #1A0B2E, #0D0F1A, #0B2A30);
+    background-size: 400% 400%;
+    animation: gradient-animation 15s ease infinite;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* =================================
+   Layout & Animations
+   ================================= */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+h1, h2 {
+    font-weight: 600;
+    margin: 0;
+}
+p {
+    font-weight: 300;
+}
+
+/* --- 3. "Fade In" Animation for Cards --- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =================================
+   Input Card (Glassmorphism)
+   ================================= */
+.card {
+    background-color: var(--card-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 32px;
+    margin-bottom: 30px;
+    box-shadow: 0 0 25px rgba(138, 43, 226, 0.1); /* Subtle purple glow */
+    
+    /* The glass effect */
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+
+    /* The fade-in animation */
+    animation: fadeIn 0.5s ease-out;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    color: var(--text-color);
+}
+.card-header i {
+    font-size: 28px;
+    color: var(--accent-color-1); /* Electric Purple Icon */
+}
+.card-header h1 {
+    font-size: 28px;
+}
+
+/* =================================
+   Futuristic Form & Button
+   ================================= */
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.field input[type="text"],
+.field textarea {
+    width: 100%;
+    background-color: #0A0C14; /* Even darker input */
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    box-sizing: border-box; 
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field textarea {
+    min-height: 200px;
+    resize: vertical;
+}
+
+/* New focus style */
+.field input[type="text"]:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent-color-2); /* Cyan border */
+    box-shadow: 0 0 0 3px rgba(0, 191, 255, 0.3); /* Cyan glow */
+}
+
+/* --- 4. Animated Gradient Button --- */
+#check-button {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(90deg, var(--accent-color-1), var(--accent-color-2));
+    background-size: 200% 200%;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 52px;
+    
+    transition: background-position 0.4s ease;
+}
+
+#check-button:hover {
+    background-position: right center; /* This animates the gradient */
+}
+
+#check-button:disabled {
+    background: var(--border-color);
+    cursor: not-allowed;
+}
+
+/* =================================
+   Result Card (with Glow)
+   ================================= */
+.result-card {
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 24px 32px;
+    
+    background-color: var(--card-color);
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+
+    /* The "pop-in" animation */
+    animation: popIn 0.3s ease-out;
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+.result-header i {
+    font-size: 28px;
+}
+.result-header h2 {
+    font-size: 28px;
+}
+
+/* --- Dynamic 'FAKE' styles --- */
+.result-card.fake {
+    background-color: var(--color-fake-bg);
+    border-color: var(--color-fake);
+    box-shadow: 0 0 20px rgba(255, 65, 113, 0.2); /* Neon Pink glow */
+}
+.result-card.fake .result-header i,
+.result-card.fake .result-header h2 {
+    color: var(--color-fake);
+}
+
+/* --- Dynamic 'REAL' styles --- */
+.result-card.real {
+    background-color: var(--color-real-bg);
+    border-color: var(--color-real);
+    box-shadow: 0 0 20px rgba(0, 255, 170, 0.2); /* Neon Green glow */
+}
+.result-card.real .result-header i,
+.result-card.real .result-header h2 {
+    color: var(--color-real);
+}
+
+/* --- 5. Animated Confidence Bar --- */
+.confidence-bar-container {
+    width: 100%;
+    height: 12px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 16px 0;
+}
+.confidence-bar {
+    height: 100%;
+    background-color: var(--color-real);
+    border-radius: 6px;
+    
+    /* This rule will be overridden by the inline style, but the animation uses it */
+    animation: slideInBar 1s ease-out; 
+}
+.result-card.fake .confidence-bar {
+    background-color: var(--color-fake);
+}
+
+@keyframes slideInBar {
+    from {
+        /* Use !important to override the inline style width only at the start */
+        width: 0% !important; 
+    }
+    to {
+        /* The inline style 'width: {{ prob }}%' takes over */
+        width: auto; 
+    }
+}
+
+/* Analyzed Text Details */
+.analyzed-text {
+    margin-top: 24px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 24px;
+}
+.analyzed-text summary {
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+.analyzed-text h4 {
+    margin-top: 16px;
+    font-weight: 600;
+}
+.analyzed-text p {
+    font-family: monospace;
+    font-size: 14px;
+    background-color: #0A0C14;
+    padding: 16px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    border: 1px solid var(--border-color);
+}
+
+/* =================================
+   Loading Spinner Animation
+   ================================= */
+.loader {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

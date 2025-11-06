@@ -1,0 +1,15 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore local settings and files
+.env
+*.sqlite3
+db.sqlite3
+
+# --- MOST IMPORTANT ---
+# Ignore the huge dataset folder
+dataset/
+
+# Ignore local NLTK data
+nltk_data/
